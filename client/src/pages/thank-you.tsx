@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import thankYouImage from "@assets/download_1765086068908.png";
+import thankYouImage from "@assets/download_1765086068908.webp";
 
 export default function ThankYou() {
   return (

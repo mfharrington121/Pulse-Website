@@ -4,8 +4,8 @@ import { useRef } from "react";
 import { ArrowUp, Star } from "lucide-react";
 import mattImg from "@assets/Matt+rigby_1774161475630.webp";
 import julieImg from "@assets/Julie-Moir-Meservy_1774161475631.jpg";
-import barrettLogo from "@assets/barrettlogo_1765079924667.png";
-import homeoutsideLogo from "@assets/Homeoutsidelogo_1765079927060.png";
+import barrettLogo from "@assets/barrettlogo_1765079924667.webp";
+import homeoutsideLogo from "@assets/Homeoutsidelogo_1765079927060.webp";
 
 function FiveStars() {
   return (
@@ -69,8 +69,8 @@ export default function ContactSection() {
 
             {/* Review card 1 — image LEFT, quote RIGHT */}
             <motion.div
-              className="glass-card rounded-3xl overflow-hidden flex flex-1"
-              style={{ boxShadow: "0 8px 32px rgba(0,0,0,0.08)" }}
+              className="glass-card rounded-3xl overflow-hidden flex"
+              style={{ boxShadow: "0 8px 32px rgba(0,0,0,0.08)", maxHeight: 220 }}
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.15, delay: 0.1 }}
@@ -79,45 +79,42 @@ export default function ContactSection() {
               <img
                 src={mattImg}
                 alt="Matt Rigby"
-                className="w-48 xl:w-56 2xl:w-64 flex-shrink-0 object-cover object-center self-stretch"
-                style={{ minHeight: 192 }}
+                className="w-36 flex-shrink-0 object-cover object-center"
               />
 
               {/* Quote */}
-              <div className="flex flex-col justify-center gap-4 p-6 xl:p-8 flex-1">
+              <div className="flex flex-col justify-start gap-2 p-4 pt-5 flex-1 overflow-hidden">
                 <FiveStars />
-                <blockquote className="text-[var(--text-dark)]/80 text-base xl:text-lg leading-relaxed font-light italic">"What you do differently is you never run out of ideas. There isn't anything we would change — we get an incredible deal!"</blockquote>
-                <p className="text-[var(--text-dark)] font-semibold text-sm lowercase tracking-wide">matt rigby — barrett medical</p>
-                <img src={barrettLogo} alt="Barrett Medical" className="h-32 xl:h-40 w-auto object-contain object-left" />
+                <blockquote className="text-[var(--text-dark)]/80 text-sm leading-snug font-light italic">"What you do differently is you never run out of ideas. There isn't anything we would change — we get an incredible deal!"</blockquote>
+                <p className="text-[var(--text-dark)] font-semibold text-xs lowercase tracking-wide">matt rigby — barrett medical</p>
+                <img src={barrettLogo} alt="Barrett Medical" className="h-10 w-auto object-contain object-left" />
               </div>
             </motion.div>
 
             {/* Review card 2 — quote LEFT, image RIGHT */}
             <motion.div
-              className="glass-card rounded-3xl overflow-hidden flex flex-1"
-              style={{ boxShadow: "0 8px 32px rgba(0,0,0,0.08)" }}
+              className="glass-card rounded-3xl overflow-hidden flex"
+              style={{ boxShadow: "0 8px 32px rgba(0,0,0,0.08)", maxHeight: 220 }}
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.15, delay: 0.15 }}
             >
               {/* Quote */}
-              <div className="flex flex-col justify-start gap-4 p-6 xl:p-8 pt-10 xl:pt-12 flex-1">
+              <div className="flex flex-col justify-start gap-2 p-4 pt-5 flex-1 overflow-hidden">
                 <FiveStars />
-                <blockquote className="text-[var(--text-dark)]/80 text-base xl:text-lg leading-relaxed font-light italic">
+                <blockquote className="text-[var(--text-dark)]/80 text-sm leading-snug font-light italic">
                   "the video content pulse created for us was exactly what we needed. professional, clear, and our audience loved it."
                 </blockquote>
-                <p className="text-[var(--text-dark)] font-semibold text-sm lowercase tracking-wide">
-                  julie moir meservy — home outside
-                </p>
-                <img src={homeoutsideLogo} alt="Home Outside" className="h-64 xl:h-80 w-auto object-contain object-left" />
+                <p className="text-[var(--text-dark)] font-semibold text-xs lowercase tracking-wide">julie moir messervy — home outside</p>
+                <img src={homeoutsideLogo} alt="Home Outside" className="h-8 w-auto object-contain object-left" />
               </div>
 
               {/* Julie photo */}
               <img
                 src={julieImg}
-                alt="Julie Moir Meservy"
-                className="w-48 xl:w-56 2xl:w-64 flex-shrink-0 object-cover self-stretch"
-                style={{ minHeight: 192, objectPosition: "75% center" }}
+                alt="Julie Moir Messervy"
+                className="w-36 flex-shrink-0 object-cover"
+                style={{ objectPosition: "75% center" }}
               />
             </motion.div>
 

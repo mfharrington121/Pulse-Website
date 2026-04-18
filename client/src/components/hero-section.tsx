@@ -1,10 +1,16 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import FlipButton from "./flip-button";
-import placeholderBg from "@assets/Screenshot_2026-02-21_at_7.43.23_PM_1771721061748.png";
+import placeholderBg from "@assets/Screenshot_2026-02-21_at_7.43.23_PM_1771721061748.webp";
 
 export default function HeroSection() {
   const [videoLoaded, setVideoLoaded] = useState(false);
+  const [iframeMounted, setIframeMounted] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIframeMounted(true), 1500);
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleIframeLoad = () => {
     setTimeout(() => {
@@ -39,20 +45,22 @@ export default function HeroSection() {
           fetchPriority="high"
           className="absolute top-1/2 left-1/2 min-w-full min-h-full object-cover -translate-x-1/2 -translate-y-1/2"
         />
-        <iframe
-          src="https://www.youtube.com/embed/RcYfI9NWmec?autoplay=1&mute=1&loop=1&playlist=RcYfI9NWmec&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
-          title="Background video"
-          className="absolute top-1/2 left-1/2 w-[177.78vh] min-w-full h-[56.25vw] min-h-full -translate-x-1/2 -translate-y-1/2"
-          style={{
-            border: 0,
-            pointerEvents: "none",
-            opacity: videoLoaded ? 0.99 : 0,
-            transition: "opacity 1s ease-in-out"
-          }}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          referrerPolicy="strict-origin-when-cross-origin"
-          onLoad={handleIframeLoad}
-        />
+        {iframeMounted && (
+          <iframe
+            src="https://www.youtube.com/embed/RcYfI9NWmec?autoplay=1&mute=1&loop=1&playlist=RcYfI9NWmec&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
+            title="Background video"
+            className="absolute top-1/2 left-1/2 w-[177.78vh] min-w-full h-[56.25vw] min-h-full -translate-x-1/2 -translate-y-1/2"
+            style={{
+              border: 0,
+              pointerEvents: "none",
+              opacity: videoLoaded ? 0.99 : 0,
+              transition: "opacity 1s ease-in-out"
+            }}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            referrerPolicy="strict-origin-when-cross-origin"
+            onLoad={handleIframeLoad}
+          />
+        )}
       </div>
       
       <div 
@@ -86,7 +94,7 @@ export default function HeroSection() {
         </h1>
 
         <p className="text-lg md:text-xl lg:text-2xl xl:text-3xl 2xl:text-4xl font-normal text-[var(--text-dark)]/75 mb-12 max-w-[1200px] lowercase tracking-wide leading-relaxed">
-          social media + marketing for medtech firms
+          videography + marketing for medtech firms
         </p>
 
         <FlipButton onClick={() => scrollToSection("contact")} size="large" />

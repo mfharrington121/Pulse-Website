@@ -2,8 +2,8 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Video, PenTool, Film, FileText, Mail } from "lucide-react";
-import contentWritingImage from "@assets/maxInOffice_1754175098255.png";
-import videoProductionImage from "@assets/media_1754257356405.png";
+import contentWritingImage from "@assets/maxInOffice_1754175098255.webp";
+import videoProductionImage from "@assets/media_1754257356405.webp";
 
 const services = [
   {

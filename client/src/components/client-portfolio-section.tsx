@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
-import barrettLogo from "@assets/barrett_medical_logo_1754171444254.jpg";
-import hopforceLogo from "@assets/hopforce_logo_1754171404394.jpg";
-import homeOutsideLogo from "@assets/HOlogo_1754171623338.png";
+import barrettLogo from "@assets/barrett_medical_logo_1754171444254.webp";
+import hopforceLogo from "@assets/hopforce_logo_1754171404394.webp";
+import homeOutsideLogo from "@assets/HOlogo_1754171623338.webp";
 
 export default function ClientPortfolioSection() {
   return (

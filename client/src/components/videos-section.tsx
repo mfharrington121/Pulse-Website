@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
 import { Play } from "lucide-react";
 import FlipButton from "./flip-button";
-import barrettThumbnail from "@assets/Screenshot_2025-12-06_at_2.57.44_PM_1765078517226.png";
-import hopforceThumbnail from "@assets/Screenshot_2025-12-06_at_10.34.10_PM_1765078525238.png";
-import homeoutsideThumbnail from "@assets/Screenshot_2025-12-06_at_10.34.48_PM_1765078525237.png";
+import barrettThumbnail from "@assets/Screenshot_2025-12-06_at_2.57.44_PM_1765078517226.webp";
+import hopforceThumbnail from "@assets/Screenshot_2025-12-06_at_10.34.10_PM_1765078525238.webp";
+import homeoutsideThumbnail from "@assets/Screenshot_2025-12-06_at_10.34.48_PM_1765078525237.webp";
 
 const videos = [
   {
@@ -126,25 +126,58 @@ export default function VideosSection() {
           </div>
 
           <motion.div
-            className="mt-8 md:mt-12 flex justify-center"
+            className="mt-8 md:mt-12 flex justify-center gap-4"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.15, delay: 0 }}
             viewport={{ once: true }}
           >
-            <FlipButton 
-              onClick={() => {
-                const element = document.getElementById("contact");
-                if (element) {
-                  const headerOffset = 100;
-                  const elementPosition = element.getBoundingClientRect().top;
-                  const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-                  window.scrollTo({ top: offsetPosition, behavior: "smooth" });
-                }
-              }} 
-              size="medium"
-              fullWidth
-            />
+            <a
+              href="/case-studies"
+              onClick={() => window.scrollTo(0, 0)}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "8px",
+                width: "220px",
+                height: "56px",
+                borderRadius: "28px",
+                border: "2px solid #ff3333",
+                background: "rgba(255,255,255,0.85)",
+                color: "#ff3333",
+                fontSize: "16px",
+                fontWeight: 600,
+                letterSpacing: "0.05em",
+                textTransform: "lowercase",
+                whiteSpace: "nowrap",
+                textDecoration: "none",
+                transition: "background 0.075s ease",
+                boxShadow: "0 10px 30px rgba(255,51,51,0.15)",
+              }}
+              onMouseEnter={e => (e.currentTarget.style.background = "rgba(255,255,255,1)")}
+              onMouseLeave={e => (e.currentTarget.style.background = "rgba(255,255,255,0.85)")}
+            >
+              case studies
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0 }}>
+                <path d="M2 12L12 2M12 2H5M12 2V9" stroke="#ff3333" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </a>
+            <div style={{ width: "220px" }}>
+              <FlipButton
+                onClick={() => {
+                  const element = document.getElementById("contact");
+                  if (element) {
+                    const headerOffset = 100;
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+                  }
+                }}
+                size="medium"
+                fullWidth
+              />
+            </div>
           </motion.div>
         </div>
       </div>

@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "wouter";
 import FlipButton from "./flip-button";
-import gearLogo from "@assets/gearlogo_1765086241467.png";
-import gaussianBg from "@assets/guassian_1765086281577.png";
+import gearLogo from "@assets/gearlogo_1765086241467.webp";
+import gaussianBg from "@assets/guassian_1765086281577.webp";
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -67,45 +68,24 @@ export default function Navigation() {
         </motion.div>
 
         <div className="hidden md:flex items-center gap-10">
-          <motion.button
-            onClick={() => scrollToSection("work")}
-            className="text-[var(--text-dark)] text-base lowercase tracking-wide font-medium relative transition-all duration-75"
-            whileHover={{ y: -2, transition: { duration: 0.075 } }}
-            whileTap={{ y: 0 }}
-            data-testid="button-work-nav"
-          >
-            clients
-          </motion.button>
+          <Link href="/portfolio" onClick={() => window.scrollTo(0, 0)}>
+            <motion.span
+              className="text-[var(--text-dark)] text-base lowercase tracking-wide font-medium cursor-pointer"
+              whileHover={{ y: -2, transition: { duration: 0.075 } }}
+              data-testid="button-about-nav"
+            >
+              portfolio
+            </motion.span>
+          </Link>
 
-          <motion.button
-            onClick={() => scrollToSection("videos")}
-            className="text-[var(--text-dark)] text-base lowercase tracking-wide font-medium relative transition-all duration-75"
-            whileHover={{ y: -2, transition: { duration: 0.075 } }}
-            whileTap={{ y: 0 }}
-            data-testid="button-videos-nav"
-          >
-            videos
-          </motion.button>
-
-          <motion.button
-            onClick={() => scrollToSection("about")}
-            className="text-[var(--text-dark)] text-base lowercase tracking-wide font-medium relative transition-all duration-75"
-            whileHover={{ y: -2, transition: { duration: 0.075 } }}
-            whileTap={{ y: 0 }}
-            data-testid="button-about-nav"
-          >
-            about
-          </motion.button>
-
-          <motion.button
-            onClick={() => scrollToSection("faqs")}
-            className="text-[var(--text-dark)] text-base lowercase tracking-wide font-medium relative transition-all duration-75"
-            whileHover={{ y: -2, transition: { duration: 0.075 } }}
-            whileTap={{ y: 0 }}
-            data-testid="button-faq-nav"
-          >
-            faq
-          </motion.button>
+          <Link href="/case-studies" onClick={() => window.scrollTo(0, 0)}>
+            <motion.span
+              className="text-[var(--text-dark)] text-base lowercase tracking-wide font-medium cursor-pointer"
+              whileHover={{ y: -2, transition: { duration: 0.075 } }}
+            >
+              case studies
+            </motion.span>
+          </Link>
 
           <FlipButton onClick={() => scrollToSection("contact")} size="small" />
         </div>
@@ -129,37 +109,17 @@ export default function Navigation() {
             transition={{ duration: 0.3 }}
           >
             <div className="flex flex-col gap-4">
-              <button
-                onClick={() => scrollToSection("work")}
-                className="text-[var(--text-dark)] text-left text-lg lowercase tracking-wide font-medium py-2"
-                data-testid="button-work-mobile"
-              >
-                clients
-              </button>
+              <Link href="/portfolio" onClick={() => { window.scrollTo(0, 0); setIsMobileMenuOpen(false); }}>
+                <span className="text-[var(--text-dark)] text-left text-lg lowercase tracking-wide font-medium py-2 block cursor-pointer" data-testid="button-about-mobile">
+                  portfolio
+                </span>
+              </Link>
 
-              <button
-                onClick={() => scrollToSection("videos")}
-                className="text-[var(--text-dark)] text-left text-lg lowercase tracking-wide font-medium py-2"
-                data-testid="button-videos-mobile"
-              >
-                videos
-              </button>
-
-              <button
-                onClick={() => scrollToSection("about")}
-                className="text-[var(--text-dark)] text-left text-lg lowercase tracking-wide font-medium py-2"
-                data-testid="button-about-mobile"
-              >
-                about
-              </button>
-
-              <button
-                onClick={() => scrollToSection("faqs")}
-                className="text-[var(--text-dark)] text-left text-lg lowercase tracking-wide font-medium py-2"
-                data-testid="button-faq-mobile"
-              >
-                faq
-              </button>
+              <Link href="/case-studies" onClick={() => { window.scrollTo(0, 0); setIsMobileMenuOpen(false); }}>
+                <span className="text-[var(--text-dark)] text-left text-lg lowercase tracking-wide font-medium py-2 block cursor-pointer">
+                  case studies
+                </span>
+              </Link>
 
               <div className="mt-2">
                 <FlipButton onClick={() => scrollToSection("contact")} size="small" />

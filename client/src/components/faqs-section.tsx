@@ -20,8 +20,8 @@ const faqs = [
   },
   {
     id: "ai-content",
-    question: "what do you know about ai? will it write our content?",
-    answer: "all content is written by hand. other than that, we're immersed in the newest ai tools like n8n, claude artifacts, prompting techniques, and the many other ways ai can make you and your business more efficient."
+    question: "what do you know about ai?",
+    answer: "we're immersed in the newest ai tools like n8n, claude code, prompting techniques, and the many other ways ai can make you and your business more efficient."
   },
   {
     id: "what-different",

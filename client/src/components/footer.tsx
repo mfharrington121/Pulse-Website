@@ -12,7 +12,7 @@ export default function Footer() {
         className="space-y-4"
       >
         <p className="text-sm lg:text-base xl:text-lg text-[var(--text-dark)]/60 lowercase tracking-wide">
-          pulse marketing | social media + marketing for medtech firms
+          pulse marketing | videography + marketing for medtech firms
         </p>
         <p className="text-sm lg:text-base xl:text-lg text-[var(--text-dark)]/60 lowercase tracking-wide">
           max@pulse-marketing.org

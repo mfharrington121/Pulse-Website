@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import barrettLogo from "@assets/barrettlogo_1765079924667.png";
-import hopforceLogo from "@assets/hopforce_logo_1765079627533.jpg";
-import homeoutsideLogo from "@assets/Homeoutsidelogo_1765079927060.png";
+import barrettLogo from "@assets/barrettlogo_1765079924667.webp";
+import hopforceLogo from "@assets/hopforce_logo_1765079627533.webp";
+import homeoutsideLogo from "@assets/Homeoutsidelogo_1765079927060.webp";
 
 const clients = [
   {

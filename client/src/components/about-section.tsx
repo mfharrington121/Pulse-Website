@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import maxPhoto from "@assets/Screenshot_2025-12-06_at_11.22.13_PM_1765081382703.png";
-import jacksonPhoto from "@assets/1762381158656_1765081625743.jpg";
-import jakePhoto from "@assets/1737410227369_1765081647908.jpg";
-import quinnPhoto from "@assets/1761504500925_1765081679470.jpg";
+import maxPhoto from "@assets/Screenshot_2025-12-06_at_11.22.13_PM_1765081382703.webp";
+import jacksonPhoto from "@assets/1762381158656_1765081625743.webp";
+import jakePhoto from "@assets/1737410227369_1765081647908.webp";
+import quinnPhoto from "@assets/1761504500925_1765081679470.webp";
 
 const teamMembers = [
   {
@@ -110,17 +110,30 @@ export default function AboutSection() {
                     >pulse</motion.span> to highlight the stories behind our clients' products.
                   </p>
                   
-                  <motion.a
-                    href="https://www.linkedin.com/in/mharrington21/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 mt-6 px-6 py-3 bg-[var(--accent-red)] hover:bg-[#ff3333] text-white text-sm xl:text-base font-semibold lowercase tracking-wide rounded-lg transition-all duration-75"
-                    whileHover={{ scale: 1.02 }}
-                    data-testid="link-linkedin-max"
-                  >
-                    connect on linkedin
-                    <ArrowUpRight className="w-4 h-4" />
-                  </motion.a>
+                  <div className="flex items-center gap-3 mt-6 flex-wrap">
+                    <motion.a
+                      href="/portfolio"
+                      onClick={() => window.scrollTo(0, 0)}
+                      className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--accent-red)] hover:bg-[#ff3333] text-white text-sm xl:text-base font-semibold lowercase tracking-wide rounded-lg transition-all duration-75"
+                      whileHover={{ scale: 1.02 }}
+                    >
+                      see my portfolio
+                      <ArrowUpRight className="w-4 h-4" />
+                    </motion.a>
+                    <motion.a
+                      href="https://www.linkedin.com/in/mharrington21"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center px-4 py-3 rounded-lg transition-all duration-75 border border-[var(--accent-red)] text-[var(--accent-red)] hover:bg-[var(--accent-red)]/5"
+                      whileHover={{ scale: 1.02 }}
+                      data-testid="link-linkedin-max"
+                    >
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+                      </svg>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </motion.a>
+                  </div>
                 </div>
               </div>
             </motion.div>

@@ -1,484 +1,435 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
-import { ExternalLink, ArrowLeft, Users, Target, Award, Lightbulb, Camera, MapPin } from "lucide-react";
+import React, { useState, useEffect, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ExternalLink, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Link } from "wouter";
 import Navigation from "@/components/navigation";
 import Footer from "@/components/footer";
-import headshotImg from "@assets/headshot_1754170408547.png";
-import videoProductionImg from "@assets/media_1754170549516.png";
-import barrettLogo from "@assets/barrett_medical_logo_1754171444254.jpg";
-import hopforceLogo from "@assets/hopforce_logo_1754171404394.jpg";
-import homeOutsideLogo from "@assets/HOlogo_1754171623338.png";
-// Using headshot as placeholder for OSCI Labs logo
-// import osciLogo from "@assets/headshot_1754170408547.png";
+import headshotImg from "@assets/headshot_1754170408547.webp";
 
-const achievements = [
-  { value: "21x", label: "LinkedIn Growth", description: "Barrett Medical audience boost" },
-  { value: "100k+", label: "Video Views", description: "Barrett testimonial reach" },
-  { value: "3-5x", label: "ROI Delivered", description: "Average client return on investment" },
-  { value: "7", label: "Engineering Clients", description: "Active client portfolio" },
-  { value: "100+", label: "New Sales", description: "From $20B+ enterprises" },
-  { value: "60x", label: "Speed Increase", description: "Manufacturing quote cycle" }
-];
+// Malawi photos
+import tlMalawi1 from "@assets/tl_malawi_team.webp";
+import tlMalawi2 from "@assets/tl_malawi_kids.webp";
+import tlMalawi3 from "@assets/tl_malawi_science.webp";
+import tlMalawi4 from "@assets/tl_malawi_tankpush.webp";
+import tlMalawi5 from "@assets/tl_malawi_tower.webp";
+import tlMalawi6 from "@assets/tl_malawi_periodictable.webp";
 
-const values = [
-  {
-    icon: Target,
-    title: "Engineering Excellence",
-    description: "We understand the technical depth and precision that engineering requires, bringing that same rigor to our marketing."
-  },
-  {
-    icon: Users,
-    title: "B2B Focus",
-    description: "Specialized in business-to-business engineering companies, we know how to reach decision-makers and technical audiences."
-  },
-  {
-    icon: Award,
-    title: "Proven Results",
-    description: "Our track record speaks for itself - 250% LinkedIn growth, 3-5x ROI, and satisfied engineering clients."
-  },
-  {
-    icon: Lightbulb,
-    title: "Innovation Mindset",
-    description: "We combine engineering thinking with creative marketing to produce content that's both technically accurate and engaging."
-  }
-];
+// Greenhouse photos
+import tlGh1 from "@assets/tl_greenhouse_team.webp";
+import tlGh2 from "@assets/tl_greenhouse_working.webp";
+import tlGh3 from "@assets/tl_greenhouseinside.webp";
+import tlGh4 from "@assets/tl_greenhouseoutside.webp";
+import tlGh5 from "@assets/tl_greenhouse_pl.webp";
+import tlGh6 from "@assets/tl_greenhouse_sketch.webp";
 
-const experience = [
-  {
-    company: "Hayden Consulting Group",
-    role: "Incoming Associate Consultant",
-    period: "Starting August 2025",
-    achievements: [
-      "Will specialize in Market Access and Commercialization",
-      "Working with world's largest pharmaceutical companies",
-      "80-person Biopharma consulting firm"
-    ]
-  },
-  {
-    company: "Pulse Marketing",
-    role: "Founder",
-    period: "September 2024 - Present",
-    achievements: [
-      "Lead team of 3 to produce content for 7 engineering firm clients",
-      "Scaled to 7 engineering clients in 3 months through targeted outreach",
-      "Barrett: Created first testimonial receiving 100k+ views",
-      "Home Outside: GTM plan for 500k app download target"
-    ]
-  },
-  {
-    company: "Barrett Technology, LLC",
-    role: "Biomedical Engineering Intern & Marketing Consultant",
-    period: "May 2023 - August 2024",
-    achievements: [
-      "Reduced manufacturing quote cycle time from 30min to 30s with AI Python UI",
-      "Drove 100+ new sales from $20B+ enterprises via online store",
-      "Boosted LinkedIn audience 21x supporting >50% YoY revenue growth",
-      "Created first ROI calculation for Burt flagship robot"
-    ]
-  },
-  {
-    company: "Engineers Without Borders",
-    role: "Managing Director",
-    period: "January 2022 - December 2024",
-    achievements: [
-      "Revitalized club from 6 to 100+ members (now top 3 largest at Tufts)",
-      "Secured $100k endowment after presenting to Board of Advisors",
-      "Designed $40k water distribution network in Malawi (1,500 students)",
-      "50% higher member retention, 20% reduction in leadership churn"
-    ]
-  }
-];
+// E-Week photos
+import tlEw1 from "@assets/tl_eweek.webp";
+import tlEw2 from "@assets/tl_eweek_schedule.webp";
+import tlEw3 from "@assets/tl_eweek2.webp";
+import tlEw4 from "@assets/tl_eweek3.webp";
+import tlEw5 from "@assets/tl_eweek4.webp";
 
-export default function About() {
-  const valuesRef = useRef(null);
-  const experienceRef = useRef(null);
-  const achievementsRef = useRef(null);
-  
-  const isValuesInView = useInView(valuesRef, { once: true, amount: 0.2 });
-  const isExperienceInView = useInView(experienceRef, { once: true, amount: 0.2 });
-  const isAchievementsInView = useInView(achievementsRef, { once: true, amount: 0.2 });
+// Technical Engineering — Guitar Hero
+import teGuitar1 from "@assets/te_guitarteam.webp";
+import teGuitarV1 from "@assets/te_guitar_prototype.mp4";
+import teGuitarV2 from "@assets/te_guitar_prototype2.mp4";
+import teGuitarV3 from "@assets/te_guitar_runthrough.mp4";
+import teGuitarV4 from "@assets/te_guitar_firealarm.mp4";
+import teGuitarV5 from "@assets/te_guitar_test.mp4";
+
+// Technical Engineering — Gnome
+import teGnome1 from "@assets/te_gnome_nolop.webp";
+import teGnome2 from "@assets/te_gnome_ground.webp";
+import teGnome3 from "@assets/te_gnome_inside.webp";
+import teGnome4 from "@assets/te_sensing.webp";
+import teGnome5 from "@assets/te_sensing2.webp";
+import teGnomeV1 from "@assets/te_gnome_test.mp4";
+
+// Technical Engineering — Personal Projects
+import tePx1 from "@assets/te_pxart_1.webp";
+import tePx2 from "@assets/te_3dprint.webp";
+import tePx3 from "@assets/te_3dprint_progress.webp";
+
+// Technical Engineering — Barrett / Nano Lab
+import teBt1 from "@assets/te_capture_d_e_cran_2024_02_13_a_2_44_02_pm_copy.webp";
+import teBt2 from "@assets/te_capture_d_e_cran_2024_02_13_a_2_44_41_pm_copy.webp";
+import teBt3 from "@assets/te_capture_d_e_cran_2024_02_13_a_2_48_40_pm_copy.webp";
+import teBt4 from "@assets/te_capture_d_e_cran_2023_04_20_a_7_12_16_pm.webp";
+import teBt5 from "@assets/te_capture_d_e_cran_2024_02_27_a_12_19_51_am_copy.webp";
+import teSensing1 from "@assets/te_sensinggraph.webp";
+import teSensing2 from "@assets/te_sensingsetup.webp";
+import teImplantPdf from "@assets/te_implant_presentation.pdf";
+import teImplantPreview from "@assets/te_implant_preview.webp";
+import teLoadBearing1 from "@assets/te_loadbearing1.webp";
+import teLoadBearing2 from "@assets/te_loadbearing2.webp";
+import teLoadBearing3 from "@assets/te_loadbearing3.webp";
+import teJumpscare from "@assets/te_jumpscare.webp";
+import tePemi1 from "@assets/te_pemi1.webp";
+import tePemi2 from "@assets/te_pemi2.webp";
+import tePemi3 from "@assets/te_pemi3.webp";
+import teSensingPdf from "@assets/te_sensing_presentation.pdf";
+import tlOrgChart from "@assets/tl_orgchart_filled.webp";
+
+// photo order: greenhouse — swap bottom-middle to top-middle, replace 3rd with orgchart
+// original order: tlGh1(team), tlGh2(working), tlGh3(inside), tlGh4(outside), tlGh5(pl), tlGh6(sketch)
+// "replace third with ewb org chart, move bottom middle (tlGh5) to top middle, swap"
+// top row: tlGh1, tlGh5, tlOrgChart  |  bottom row: tlGh4, tlGh2, tlGh6
+const malawiPhotos = [tlMalawi1, tlMalawi2, tlMalawi3, tlMalawi4, tlMalawi5, tlMalawi6];
+const greenhousePhotos = [tlGh1, tlGh5, tlOrgChart, tlGh4, tlGh2, tlGh6];
+const eweekPhotos = [tlEw1, tlEw2, tlEw3, tlEw4, tlEw5];
+
+
+function Lightbox({ photos, startIndex, onClose }: { photos: string[]; startIndex: number; onClose: () => void }) {
+  const [idx, setIdx] = useState(startIndex);
+  const prev = useCallback(() => setIdx(i => (i - 1 + photos.length) % photos.length), [photos.length]);
+  const next = useCallback(() => setIdx(i => (i + 1) % photos.length), [photos.length]);
+
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowLeft") prev();
+      if (e.key === "ArrowRight") next();
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [onClose, prev, next]);
 
   return (
-    <div className="min-h-screen bg-dark-primary text-white overflow-x-hidden">
+    <motion.div
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.15 }}
+      onClick={onClose}
+    >
+      <button
+        className="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors duration-75"
+        onClick={onClose}
+      >
+        <X className="w-5 h-5" />
+      </button>
+      <button
+        className="absolute left-4 md:left-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors duration-75"
+        onClick={e => { e.stopPropagation(); prev(); }}
+      >
+        <ChevronLeft className="w-6 h-6" />
+      </button>
+      <motion.img
+        key={idx}
+        src={photos[idx]}
+        alt=""
+        className="max-h-[85vh] max-w-[85vw] rounded-2xl object-contain shadow-2xl"
+        initial={{ opacity: 0, scale: 0.97 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.15 }}
+        onClick={e => e.stopPropagation()}
+      />
+      <button
+        className="absolute right-4 md:right-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors duration-75"
+        onClick={e => { e.stopPropagation(); next(); }}
+      >
+        <ChevronRight className="w-6 h-6" />
+      </button>
+      <div className="absolute bottom-5 flex gap-1.5">
+        {photos.map((_, i) => (
+          <button
+            key={i}
+            onClick={e => { e.stopPropagation(); setIdx(i); }}
+            className={`w-1.5 h-1.5 rounded-full transition-all duration-75 ${i === idx ? "bg-white w-4" : "bg-white/40"}`}
+          />
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
+function PhotoGrid({ photos, mutedSrcs = [] }: { photos: string[]; mutedSrcs?: string[] }) {
+  const [lightbox, setLightbox] = useState<number | null>(null);
+  const isVideo = (src: string) => src.endsWith(".mp4");
+  const imgPhotos = photos.filter(s => !isVideo(s));
+  return (
+    <>
+      <div className="grid grid-cols-3 gap-3">
+        {photos.map((src, i) => (
+          <div
+            key={i}
+            className={`aspect-[4/3] rounded-xl overflow-hidden group ${isVideo(src) ? "" : "cursor-zoom-in"}`}
+            onClick={() => !isVideo(src) && setLightbox(imgPhotos.indexOf(src))}
+          >
+            {isVideo(src) ? (
+              <video src={src} className="w-full h-full object-cover" controls playsInline muted={mutedSrcs.includes(src)} />
+            ) : (
+              <img src={src} alt="" className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105" />
+            )}
+          </div>
+        ))}
+      </div>
+      <AnimatePresence>
+        {lightbox !== null && (
+          <Lightbox photos={imgPhotos} startIndex={lightbox} onClose={() => setLightbox(null)} />
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
+
+
+const Section = React.forwardRef<HTMLElement, { children: React.ReactNode; className?: string }>(
+  ({ children, className = "" }, ref) => (
+    <section ref={ref} className={`px-4 md:px-16 ${className}`}>
+      <div className="max-w-[1100px] mx-auto">{children}</div>
+    </section>
+  )
+);
+
+export default function About() {
+  return (
+    <div className="min-h-screen overflow-x-hidden">
       <Navigation />
-      
-      {/* Hero Section */}
-      <section className="pt-24 pb-16 bg-dark-primary">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      {/* Hero */}
+      <Section className="pt-32 pb-0">
+        <Link href="/">
+          <span className="text-xs uppercase tracking-[2px] text-[var(--accent-red)] font-semibold cursor-pointer hover:underline">
+            ← back to home
+          </span>
+        </Link>
+        <div className="flex flex-col lg:flex-row gap-12 items-start mt-6">
+          <motion.img
+            src={headshotImg}
+            alt="Maxwell Harrington"
+            className="w-48 h-48 lg:w-60 lg:h-60 rounded-3xl object-cover object-top flex-shrink-0 shadow-lg"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+          />
           <motion.div
-            className="text-center mb-8"
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
           >
-            <Link href="/">
-              <motion.button
-                className="inline-flex items-center text-pulse-pink hover:text-pulse-pink-light mb-6 transition-colors duration-300"
-                whileHover={{ x: -5 }}
-              >
-                <ArrowLeft className="w-5 h-5 mr-2" />
-                Back to Home
-              </motion.button>
-            </Link>
-            <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
-              About Pulse
+            <h1 className="text-5xl md:text-6xl font-light tracking-tight text-[var(--text-dark)] lowercase mb-2">
+              maxwell <span className="text-[var(--accent-red)] font-semibold">harrington.</span>
             </h1>
-            <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-              Driven by engineering excellence and marketing innovation
+            <p className="text-base text-[var(--text-dark)]/60 lowercase tracking-widest mb-6">
+              tufts bme · mit sloan admit · founder of pulse
             </p>
+            <div className="flex flex-col gap-4 text-[var(--text-dark)]/80 text-base leading-relaxed max-w-2xl">
+              <p>
+                Hi there, I'm Max. I'm a recent Tufts grad in Biomedical Engineering and Entrepreneurship, and a future Sloan MBA. I'm starting at Hayden Biopharma Consulting this fall.
+              </p>
+              <p>
+                At Tufts, I built and led our 100-person Engineers Without Borders chapter, growing it from 6 members to one of the top 3 largest clubs on campus, securing a $100k endowment, and designing a $40k water distribution network serving 1,500 students in Malawi.
+              </p>
+              <p>
+                I founded Pulse to bring engineering marketing expertise to medtech firms. Long-term, I want to build a medtech company that supports Sub-Saharan communities.
+              </p>
+            </div>
+            <a
+              href="https://www.linkedin.com/in/mharrington21/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center gap-2 bg-[var(--accent-red)] hover:bg-[var(--accent-red)]/90 text-white px-5 py-2.5 rounded-full text-sm font-semibold lowercase tracking-wide transition-all duration-75"
+            >
+              <ExternalLink className="w-4 h-4" />
+              connect on linkedin
+            </a>
           </motion.div>
         </div>
-      </section>
+      </Section>
 
-      {/* Founder Section */}
-      <section className="py-20 bg-dark-secondary">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
-              <motion.img
-                src={headshotImg}
-                alt="Maxwell Harrington - Founder of Pulse Marketing"
-                className="w-full h-96 object-cover rounded-2xl shadow-2xl"
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.15 }}
-              />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-            >
-              <motion.h2
-                className="text-4xl md:text-5xl font-bold mb-4"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-              >
-                Meet the Founder
-              </motion.h2>
-              <motion.h3
-                className="text-3xl font-bold mb-4"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-              >
-                Maxwell Harrington
-              </motion.h3>
-              <motion.p
-                className="text-xl text-pulse-pink mb-6"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-              >
-                Incoming AC @Hayden | MIT Sloan Admit | Tufts BME | Founder
-              </motion.p>
-
-              <div className="space-y-4 text-gray-300 mb-8">
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.5 }}
-                >
-                  Hi there, I'm Max! I'm a recent Tufts grad in Biomedical Engineering / Entrepreneurship, and future Sloan MBA. I'm starting at Hayden Biopharma Consulting this fall.
-                </motion.p>
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.6 }}
-                >
-                  At Tufts, I built and managed our 100-person team in Engineers Without Borders. I'm currently building Pulse, my marketing agency for engineering firms, before heading to Sloan via Deferred MBA Admission in 4-5 years.
-                </motion.p>
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.7 }}
-                >
-                  Long-term, I want to build a Medtech firm that supports Sub-Saharan communities.
-                </motion.p>
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.8 }}
-                  className="text-pulse-pink-light font-medium"
-                >
-                  Shoot me a DM or connect if more interested in anything above!
-                </motion.p>
-              </div>
-
-              <motion.a
-                href="https://www.linkedin.com/in/mharrington21/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center bg-pulse-pink hover:bg-pulse-pink-light px-6 py-3 rounded-lg hover-fast gap-2"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 1.2 }}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <ExternalLink className="w-5 h-5" />
-                Connect on LinkedIn
-              </motion.a>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Team Work Gallery Section */}
-      <section className="py-20 bg-dark-primary">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">Our Client Portfolio</h2>
-            <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-              Trusted by leading engineering and healthcare companies
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <motion.div
-              className="relative group bg-dark-secondary rounded-2xl p-6 hover:bg-dark-tertiary hover-fast cursor-pointer"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              whileHover={{ scale: 1.02, y: -5 }}
-            >
-              <div className="flex flex-col items-center text-center">
-                <img
-                  src={barrettLogo}
-                  alt="Barrett Medical Logo"
-                  className="w-16 h-16 object-contain mb-4 rounded-lg"
-                />
-                <h3 className="text-lg font-bold text-pulse-pink mb-2">Barrett Medical</h3>
-                <p className="text-sm text-gray-400">
-                  21x LinkedIn growth, AI-powered quote system, $20B+ enterprise sales
-                </p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              className="relative group bg-dark-secondary rounded-2xl p-6 hover:bg-dark-tertiary hover-fast cursor-pointer"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              whileHover={{ scale: 1.02, y: -5 }}
-            >
-              <div className="flex flex-col items-center text-center">
-                <img
-                  src={hopforceLogo}
-                  alt="HopForce Logo"
-                  className="w-16 h-16 object-contain mb-4 rounded-lg"
-                />
-                <h3 className="text-lg font-bold text-pulse-pink mb-2">HopForce</h3>
-                <p className="text-sm text-gray-400">
-                  GTM strategy for patient pre-admission calculator serving 20+ US nursing facilities
-                </p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              className="relative group bg-dark-secondary rounded-2xl p-6 hover:bg-dark-tertiary hover-fast cursor-pointer"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              whileHover={{ scale: 1.02, y: -5 }}
-            >
-              <div className="flex flex-col items-center text-center">
-                <img
-                  src={homeOutsideLogo}
-                  alt="Home Outside Logo"
-                  className="w-16 h-16 object-contain mb-4 rounded-lg"
-                />
-                <h3 className="text-lg font-bold text-pulse-pink mb-2">Home Outside</h3>
-                <p className="text-sm text-gray-400">
-                  GTM plan for world-renowned landscape designer targeting 500k app downloads
-                </p>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Values Section */}
-      <section className="py-20 bg-dark-primary" ref={valuesRef}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 50 }}
-            animate={isValuesInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">Our Values</h2>
-            <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-              What sets us apart in the marketing world
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {values.map((value, index) => (
-              <motion.div
-                key={index}
-                className="bg-dark-secondary rounded-2xl p-8 hover:bg-dark-tertiary transition-all duration-300 group cursor-pointer"
-                initial={{ opacity: 0, y: 50 }}
-                animate={isValuesInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                whileHover={{ 
-                  scale: 1.02, 
-                  y: -5,
-                  boxShadow: "0 20px 40px rgba(255, 77, 109, 0.1)" 
-                }}
-              >
-                <motion.div
-                  className="w-12 h-12 bg-pulse-pink rounded-xl flex items-center justify-center mb-4"
-                  whileHover={{ 
-                    scale: 1.2, 
-                    rotate: 360,
-                    boxShadow: "0 0 20px rgba(255, 77, 109, 0.5)"
-                  }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <value.icon className="text-white w-6 h-6" />
-                </motion.div>
-                <h3 className="text-2xl font-bold mb-4 text-pulse-pink group-hover:text-pulse-pink-light transition-colors duration-300">
-                  {value.title}
-                </h3>
-                <p className="text-gray-400 group-hover:text-gray-300 transition-colors duration-300">
-                  {value.description}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Experience Section */}
-      <section className="py-20 bg-dark-secondary" ref={experienceRef}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 50 }}
-            animate={isExperienceInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">Experience</h2>
-            <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-              A track record of engineering excellence and marketing success
-            </p>
-          </motion.div>
-
-          <div className="space-y-8">
-            {experience.map((exp, index) => (
-              <motion.div
-                key={index}
-                className="bg-dark-tertiary rounded-2xl p-8 hover:bg-dark-card transition-all duration-300"
-                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                animate={isExperienceInView ? { opacity: 1, x: 0 } : { opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                transition={{ duration: 0.6, delay: index * 0.2 }}
-                whileHover={{ scale: 1.02 }}
-              >
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
-                  <div>
-                    <h3 className="text-2xl font-bold text-pulse-pink mb-2">{exp.company}</h3>
-                    <p className="text-xl text-gray-300">{exp.role}</p>
+      {/* EWB Spotlight */}
+      {/* Team Leadership */}
+      <Section className="py-16">
+        <h2 className="text-3xl md:text-4xl font-light text-[var(--text-dark)] lowercase mb-8">team <span className="text-[var(--accent-red)] font-semibold">leadership.</span></h2>
+        {[
+          {
+            title: "Tufts Engineers Without Borders — Malawi",
+            link: "https://engineering.tufts.edu/news-events/news/tufts-engineers-improve-water-access-malawi",
+            bullets: ["As Project Lead, I inherited a project that had been stagnant for four years and finished it in 13 months, traveling to Malawi to build a water system that is still running today."],
+            stats: [
+              { value: "6→100+", label: "members grown" },
+              { value: "$100k", label: "endowment secured" },
+              { value: "$40k", label: "water network in malawi" },
+              { value: "1,500", label: "students served" }
+            ],
+            photos: malawiPhotos
+          },
+          {
+            title: "Tufts Engineers Without Borders — Greenhouse",
+            link: "https://www.tuftsdaily.com/article/2024/10/tufts-ewb-discusses-goals-upcoming-plans-for-recently-opened-greenhouse-near-student-garden",
+            bullets: ["My fellow Project Lead and I managed eight technical groups, each building their own piece of the greenhouse. We finished in six months and it remains on the Tufts campus today."],
+            stats: [
+              { value: "80", label: "students managed" },
+              { value: "8", label: "internal design projects" },
+              { value: "$15k", label: "raised" },
+              { value: "1", label: "monthly kale donation" }
+            ],
+            photos: greenhousePhotos
+          },
+          {
+            title: "Tufts Engineering Discovery Week",
+            link: null,
+            bullets: ["I ran Engineering Discovery Week at Tufts in Fall 2024, putting together hands-on events and speakers for hundreds of students during their first week of classes, scheduled so nothing overlapped with a single first-year course."],
+            stats: [
+              { value: "13", label: "events run" },
+              { value: "250+", label: "students reached" },
+              { value: "8", label: "person steering committee" },
+              { value: "$2k", label: "raised in funding" }
+            ],
+            photos: eweekPhotos
+          }
+        ].map((sub, si) => (
+          <div key={sub.title}>
+            {si > 0 && <hr className="border-0 border-t border-[var(--text-dark)]/10 my-8" />}
+            <div className="flex flex-col lg:flex-row gap-10 items-start">
+              <div className="lg:w-[40%] flex-shrink-0 flex flex-col gap-3">
+                {sub.link ? (
+                  <a href={sub.link} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 w-fit">
+                    <h3 className="text-lg font-semibold text-[var(--text-dark)] group-hover:text-[var(--accent-red)] transition-colors duration-75">{sub.title}</h3>
+                    <ExternalLink className="w-3.5 h-3.5 text-[var(--text-dark)]/30 group-hover:text-[var(--accent-red)] transition-colors duration-75" />
+                  </a>
+                ) : (
+                  <h3 className="text-lg font-semibold text-[var(--text-dark)]">{sub.title}</h3>
+                )}
+                {sub.bullets.length > 0 && (
+                  <p className="text-sm text-[var(--text-dark)]/70 leading-relaxed">{sub.bullets.join(" ")}</p>
+                )}
+                {(sub as any).stats && (
+                  <div className="grid grid-cols-2 gap-4 mt-4">
+                    {(sub as any).stats.map((stat: { value: string; label: string }) => (
+                      <div key={stat.label}>
+                        <div className="text-2xl font-semibold text-[var(--accent-red)]">{stat.value}</div>
+                        <div className="text-xs text-[var(--text-dark)]/60 lowercase tracking-wide">{stat.label}</div>
+                      </div>
+                    ))}
                   </div>
-                  <div className="text-gray-400 md:text-right mt-2 md:mt-0">
-                    {exp.period}
-                  </div>
-                </div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {exp.achievements.map((achievement, achIndex) => (
-                    <motion.div
-                      key={achIndex}
-                      className="flex items-center text-gray-300"
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={isExperienceInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-                      transition={{ duration: 0.5, delay: index * 0.2 + achIndex * 0.1 }}
-                    >
-                      <div className="w-2 h-2 bg-pulse-pink rounded-full mr-3" />
-                      {achievement}
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
+                )}
+              </div>
+              <div className="flex-1 min-w-0">
+                <PhotoGrid photos={sub.photos} />
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        ))}
+      </Section>
 
-      {/* Achievements Grid */}
-      <section className="py-20 bg-dark-primary" ref={achievementsRef}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 50 }}
-            animate={isAchievementsInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">Key Achievements</h2>
-            <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-              Numbers that demonstrate our impact
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {achievements.map((achievement, index) => (
-              <motion.div
-                key={index}
-                className="bg-dark-secondary p-6 rounded-xl hover:bg-dark-tertiary transition-all duration-300 cursor-pointer text-center"
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={isAchievementsInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-                transition={{ duration: 0.4, delay: index * 0.1 }}
-                whileHover={{ 
-                  scale: 1.05, 
-                  boxShadow: "0 10px 20px rgba(255, 77, 109, 0.1)" 
-                }}
-              >
-                <div className="text-3xl font-bold text-pulse-pink mb-2">{achievement.value}</div>
-                <div className="text-lg font-semibold text-gray-300 mb-1">{achievement.label}</div>
-                <div className="text-sm text-gray-500">{achievement.description}</div>
-              </motion.div>
-            ))}
+      {/* Technical Engineering */}
+      <Section className="py-16">
+        <hr className="border-0 border-t border-[var(--text-dark)]/10 mb-8" />
+        <h2 className="text-3xl md:text-4xl font-light text-[var(--text-dark)] lowercase mb-8">technical <span className="text-[var(--accent-red)] font-semibold">engineering.</span></h2>
+        {[
+          {
+            title: "ES4: Guitar Hero FPGA",
+            link: "https://www.ece.tufts.edu/es/4/",
+            bullets: ["The ES4 final project was a Guitar Hero game built entirely on an FPGA using logic gates (AND, NOR, XOR) and an actual guitar controller that only scored you if you played Nirvana's Smells Like Teen Spirit at exactly the right time."],
+            photos: [teGuitar1, teGuitarV3, teGuitarV4],
+            mutedSrcs: []
+          },
+          {
+            title: "ENT161: Water-Sensing Garden Gnome",
+            link: "https://derbyecenter.tufts.edu/courses/ent161-consumer/",
+            bullets: ["For ENT161 I prototyped a garden gnome with embedded soil moisture sensors, a built-in battery, and an ESP8266 that sent readings over Bluetooth to a website I designed, all packaged as a consumer product."],
+            photos: [teGnome2, teGnome3, teGnomeV1]
+          },
+          {
+            title: "BME6: 3D Printed Femur Implant",
+            link: "https://engineering.tufts.edu/bme/",
+            bullets: ["For BME6 I researched a topic in biomedical engineering, wrote a paper on it, and 3D printed a femur implant model to visualize the concept for the final presentation."],
+            photos: [tePx2, tePx3, teImplantPreview],
+            pdf: { url: teImplantPdf, label: "View Implant Presentation" }
+          },
+          {
+            title: "BME9: CT Supine Load-Bearing Mount",
+            link: "https://faril.mgh.harvard.edu/",
+            bullets: ["For our BME Capstone (BME9), our team designed and built a load-bearing mount for supine CT scans, working with the FARIL Lab at Harvard MGH from prototype to final presentation the day before graduation."],
+            photos: [teLoadBearing1, teLoadBearing2, teLoadBearing3],
+            pdf: { url: teJumpscare, label: "View Presentation" }
+          },
+          {
+            title: "Nano Lab: pH Sensing Electrodes",
+            link: "https://www.nanolab.info/",
+            bullets: ["Fabricated electrodes at the Tufts Nano Lab to measure pH drift over time in allograft rejection experiments, taking the work from bench fabrication through data collection."],
+            photos: [teBt1, teBt2, teBt3],
+            pdf: { url: teSensingPdf, label: "View Electrodes Presentation" }
+          },
+          {
+            title: "Pemi Loop: Laser Cut Topo Map",
+            link: null,
+            bullets: ["I built a laser cut topographic map of the Pemigewasset Wilderness with the highest peaks marked with flags, as a gift for my brother after we ran the 30-mile Pemi Loop with our dad the summer before."],
+            photos: [tePemi1, tePemi2, tePemi3]
+          }
+        ].map((sub, si) => (
+          <div key={sub.title}>
+            {si > 0 && <hr className="border-0 border-t border-[var(--text-dark)]/10 my-8" />}
+            <div className="flex flex-col lg:flex-row gap-10 items-start">
+              <div className="lg:w-[40%] flex-shrink-0 flex flex-col gap-3">
+                {sub.link ? (
+                  <a href={sub.link} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 w-fit">
+                    <h3 className="text-lg font-semibold text-[var(--text-dark)] group-hover:text-[var(--accent-red)] transition-colors duration-75">{sub.title}</h3>
+                    <ExternalLink className="w-3.5 h-3.5 text-[var(--text-dark)]/30 group-hover:text-[var(--accent-red)] transition-colors duration-75" />
+                  </a>
+                ) : (
+                  <h3 className="text-lg font-semibold text-[var(--text-dark)]">{sub.title}</h3>
+                )}
+                {sub.bullets.length > 0 && (
+                  <p className="text-sm text-[var(--text-dark)]/70 leading-relaxed">{sub.bullets.join(" ")}</p>
+                )}
+                {(sub as any).pdf && (
+                  <a
+                    href={(sub as any).pdf.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent-red)] hover:underline mt-1"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    {(sub as any).pdf.label}
+                  </a>
+                )}
+              </div>
+              <div className="flex-1 min-w-0">
+                <PhotoGrid photos={sub.photos} mutedSrcs={(sub as any).mutedSrcs} />
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        ))}
+      </Section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-dark-secondary">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="bg-dark-tertiary rounded-3xl p-12"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Work Together?</h2>
-            <p className="text-xl text-gray-400 mb-8">
-              Let's bring your engineering expertise to life through compelling marketing content.
-            </p>
-            <Link href="/#contact">
-              <motion.button
-                className="bg-pulse-pink hover:bg-pulse-pink-light px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                Get in Touch
-              </motion.button>
+      {/* CTA */}
+      <Section className="pb-24">
+        <motion.div
+          className="glass-card rounded-3xl p-10 md:p-14 flex flex-col md:flex-row items-center justify-between gap-6"
+          style={{ boxShadow: "0 8px 32px rgba(0,0,0,0.08)" }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          viewport={{ once: true }}
+        >
+          <div>
+            <h2 className="text-3xl font-light text-[var(--text-dark)] lowercase mb-2">
+              what's next? <span className="text-[var(--accent-red)] font-semibold">that's up to you.</span>
+            </h2>
+            <p className="text-[var(--text-dark)]/60 text-sm lowercase tracking-wide">see our case studies</p>
+          </div>
+          <div className="flex gap-4 flex-shrink-0 flex-wrap">
+            <Link href="/case-studies" onClick={() => window.scrollTo(0, 0)}>
+              <span className="bg-[var(--accent-red)] hover:bg-[var(--accent-red)]/90 text-white px-6 py-3 rounded-full text-sm font-semibold lowercase tracking-wide transition-all duration-75 cursor-pointer inline-block">
+                view case studies →
+              </span>
             </Link>
-          </motion.div>
-        </div>
-      </section>
+            <a
+              href="https://www.linkedin.com/in/mharrington21"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border border-[var(--accent-red)] text-[var(--accent-red)] hover:bg-[var(--accent-red)]/5 px-6 py-3 rounded-full text-sm font-semibold lowercase tracking-wide transition-all duration-75 inline-flex items-center gap-2"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              visit my linkedin
+            </a>
+          </div>
+        </motion.div>
+      </Section>
 
       <Footer />
     </div>

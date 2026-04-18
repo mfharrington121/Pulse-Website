@@ -4,3 +4,5 @@ dist
 .local
 *.env
 .env.local
+.worktrees
+attached_assets/te_mitvid.mp4
